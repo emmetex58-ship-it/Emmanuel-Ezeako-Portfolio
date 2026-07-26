@@ -1,0 +1,788 @@
+@import "tailwindcss";
+
+
+
+
+/* =====================================
+   GLOBAL DESIGN TOKENS
+===================================== */
+
+@layer base {
+
+
+:root {
+
+--background:
+#050505;
+
+
+--surface:
+#111111;
+
+
+--border:
+#262626;
+
+
+--accent:
+#22C55E;
+
+
+--text-muted:
+#A1A1AA;
+
+
+--white:
+#FFFFFF;
+
+
+--radius:
+16px;
+
+
+--transition:
+all 0.3s ease;
+
+
+}
+
+
+* {
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+}
+
+
+
+html {
+
+scroll-behavior:smooth;
+
+}
+
+
+
+body {
+
+
+background:
+
+radial-gradient(
+circle at top right,
+rgba(34,197,94,0.12),
+transparent 35%
+),
+
+radial-gradient(
+circle at bottom left,
+rgba(34,197,94,0.08),
+transparent 30%
+),
+
+
+var(--background);
+
+
+
+color:var(--white);
+
+
+font-family:
+
+Inter,
+Arial,
+sans-serif;
+
+
+}
+
+
+
+
+
+
+}
+
+
+/* =====================================
+   COMPONENT SYSTEM
+===================================== */
+
+
+@layer components {
+
+
+
+/* NAVBAR */
+
+.navbar {
+
+
+background:
+
+rgba(5,5,5,0.75);
+
+
+backdrop-filter:
+
+blur(12px);
+
+
+border-bottom:
+
+1px solid var(--border);
+
+
+}
+
+
+
+
+
+/* PRIMARY BUTTON */
+
+
+.btn-primary {
+
+
+background:
+
+var(--accent);
+
+
+color:
+
+black;
+
+
+padding:
+
+12px 28px;
+
+
+border-radius:
+
+10px;
+
+
+font-weight:
+
+600;
+
+
+transition:
+
+var(--transition);
+
+
+
+}
+
+
+.btn-primary:hover {
+
+
+transform:
+
+translateY(-3px);
+
+
+
+box-shadow:
+
+0 0 30px rgba(34,197,94,0.35);
+
+
+
+}
+
+
+
+
+
+/* SECONDARY BUTTON */
+
+
+.btn-secondary {
+
+
+border:
+
+1px solid var(--border);
+
+
+
+padding:
+
+12px 28px;
+
+
+border-radius:
+
+10px;
+
+
+transition:
+
+var(--transition);
+
+
+}
+
+
+
+.btn-secondary:hover {
+
+
+border-color:
+
+var(--accent);
+
+
+
+color:
+
+var(--accent);
+
+
+}
+
+
+
+
+
+
+/* PROJECT CARD */
+
+
+.project-card {
+
+
+background:
+
+var(--surface);
+
+
+
+border:
+
+1px solid var(--border);
+
+
+border-radius:
+
+var(--radius);
+
+
+overflow:hidden;
+
+
+transition:
+
+var(--transition);
+
+
+}
+
+
+
+
+.project-card:hover {
+
+
+transform:
+
+translateY(-8px);
+
+
+border-color:
+
+var(--accent);
+
+
+box-shadow:
+
+0 0 35px rgba(34,197,94,0.15);
+
+
+}
+
+
+
+
+
+/* IMAGE GLOW */
+
+
+.profile-glow {
+
+
+box-shadow:
+
+0 0 60px rgba(34,197,94,0.25);
+
+
+border:
+
+1px solid rgba(34,197,94,0.25);
+
+
+}
+
+
+
+
+
+
+/* ACCENT TEXT */
+
+
+.text-accent {
+
+
+color:
+
+var(--accent);
+
+
+}
+
+
+
+
+/* SECTION TITLE */
+
+
+.section-title {
+
+
+font-size:
+
+3rem;
+
+
+font-weight:
+
+700;
+
+
+line-height:
+
+1.1;
+
+
+}
+
+
+
+
+
+/* GLASS CARD */
+
+
+.glass {
+
+
+background:
+
+rgba(255,255,255,0.05);
+
+
+
+backdrop-filter:
+
+blur(12px);
+
+
+
+border:
+
+1px solid rgba(255,255,255,0.1);
+
+
+
+}
+
+
+
+
+
+}
+
+
+/* =====================================
+   FEATURED PROJECTS
+===================================== */
+
+.project-card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    transition: all .35s ease;
+
+}
+
+.project-card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: var(--accent);
+
+    box-shadow: 0 20px 45px rgba(34,197,94,.18);
+
+}
+
+.project-card img{
+
+    transition: transform .4s ease;
+
+}
+
+.project-card:hover img{
+
+    transform: scale(1.05);
+
+}
+
+.section-title{
+
+    font-size: clamp(2rem,5vw,3.5rem);
+
+    font-weight:700;
+
+    line-height:1.15;
+
+}
+
+/* =====================================
+   ABOUT PREVIEW
+===================================== */
+
+
+.glass {
+
+background:
+
+rgba(255,255,255,0.04);
+
+
+border:
+
+1px solid rgba(255,255,255,0.1);
+
+
+backdrop-filter:
+
+blur(15px);
+
+
+transition:
+
+all .3s ease;
+
+
+}
+
+
+.glass:hover {
+
+
+border-color:
+
+var(--accent);
+
+
+transform:
+
+translateY(-5px);
+
+
+box-shadow:
+
+0 15px 35px rgba(34,197,94,.12);
+
+
+}
+
+
+/* =====================================
+   CALL TO ACTION
+===================================== */
+
+.cta-section{
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(34,197,94,.12),
+        rgba(255,255,255,.03)
+    );
+
+    border:1px solid rgba(34,197,94,.2);
+
+    backdrop-filter:blur(15px);
+
+    transition:all .35s ease;
+
+}
+
+.cta-section:hover{
+
+    box-shadow:0 25px 60px rgba(34,197,94,.18);
+
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.logo-box{
+
+    width:50px;
+
+    height:50px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:var(--accent);
+
+    color:#000;
+
+    font-weight:700;
+
+    font-size:1.2rem;
+
+}
+
+.footer-link{
+
+    transition:all .3s ease;
+
+}
+
+.footer-link:hover{
+
+    color:var(--accent);
+
+    padding-left:8px;
+
+}
+
+
+
+
+/* =====================================
+   PORTFOLIO ANIMATIONS
+===================================== */
+
+:root{
+
+    --ease:cubic-bezier(.22,.61,.36,1);
+
+    --speed-fast:.6s;
+
+    --speed-normal:.8s;
+
+    --speed-slow:1s;
+
+}
+
+
+.navbar{
+
+    animation:navbarDrop .7s var(--ease);
+
+}
+
+@keyframes navbarDrop{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-70px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===============================
+   HERO TEXT ANIMATION
+================================ */
+
+.hero-title{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    font-size:clamp(3rem,6vw,5rem);
+
+    font-weight:800;
+
+    line-height:1.05;
+
+}
+
+
+.hero-line{
+
+    display:block;
+
+    opacity:0;
+
+    transform:translateY(-70px) rotateX(80deg);
+
+    filter:blur(8px);
+
+    animation:dropReveal .9s cubic-bezier(.22,.61,.36,1) forwards;
+
+}
+
+
+.hero-line:nth-child(1){
+
+    animation-delay:.2s;
+
+}
+
+
+.hero-line:nth-child(2){
+
+    animation-delay:.5s;
+
+}
+
+
+.hero-line:nth-child(3){
+
+    animation-delay:.8s;
+
+}
+
+
+@keyframes dropReveal{
+
+    0%{
+
+        opacity:0;
+
+        transform:translateY(-70px) rotateX(80deg);
+
+        filter:blur(8px);
+
+    }
+
+    60%{
+
+        opacity:1;
+
+        transform:translateY(8px) rotateX(0);
+
+        filter:blur(2px);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+        filter:blur(0);
+
+    }
+
+}
+
+.hero-text{
+
+    opacity:0;
+
+    animation:fadeUp .8s forwards;
+
+    animation-delay:1s;
+
+}
+
+.hero-buttons{
+
+    opacity:0;
+
+    animation:fadeUp .8s forwards;
+
+    animation-delay:1.2s;
+
+}
+
+.hero-image{
+
+    opacity:0;
+
+    transform:scale(.85);
+
+    animation:imageReveal 1s forwards;
+
+    animation-delay:1.4s;
+
+}
+
+@keyframes imageReveal{
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
